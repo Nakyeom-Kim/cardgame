@@ -1,26 +1,95 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #fdfdff;
+  --foreground: #2d3142;
+  --pomum-blue: #306ef4;
+  --pomum-blue-light: #5f95f9;
+  --pomum-bg: #f8faff;
+  --pomum-card-bg: #ffffff;
+  --pomum-text-dark: #1a1e2e;
+  --pomum-text-muted: #8e96af;
+  --pomum-shadow: 0 10px 25px rgba(48, 110, 244, 0.08);
+  --pomum-card-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
 }
 
 body {
-  background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--pomum-bg);
+  min-height: 100vh;
+  margin: 0;
+  font-family: 'Outfit', 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Glassmorphism/Pomum Cards */
+.pomum-card {
+  background: var(--pomum-card-bg);
+  border-radius: 20px;
+  box-shadow: var(--pomum-card-shadow);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.pomum-button-primary {
+  background: linear-gradient(90deg, var(--pomum-blue) 0%, var(--pomum-blue-light) 100%);
+  color: white;
+  border-radius: 16px;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(48, 110, 244, 0.25);
+  transition: all 0.2s ease;
+}
+
+.pomum-button-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(48, 110, 244, 0.3);
+}
+
+.pomum-button-secondary {
+  background: white;
+  color: var(--pomum-text-dark);
+  border-radius: 16px;
+  font-weight: 700;
+  box-shadow: var(--pomum-card-shadow);
+  border: 1px solid #f1f4fb;
+  transition: all 0.2s ease;
+}
+
+/* 3D Card Animation */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.card-inner {
+  transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Progress/Score Boxes */
+.score-box {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(8px);
+  border-radius: 18px;
+  padding: 12px 20px;
+}
+
+/* Animations */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.5s ease-out forwards;
 }
